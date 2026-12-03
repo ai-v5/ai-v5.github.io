@@ -15,7 +15,7 @@
   <meta property="og:description" content="Explore AI news, LLM engineering tools, and DeepSeek Harness plugins from AI V5.">
   <meta property="og:url" content="https://ai-v5.github.io/en/">
   <meta property="og:locale" content="en_US">
-  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/home.css?v=2">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -33,7 +33,7 @@
   <main id="content" class="shell">
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <h1 id="page-title">AI projects<br><span>and tools</span></h1>
+        <h1 id="page-title">AI projects <span>and tools</span></h1>
         <p>Explore AI news, LLM engineering tools, and DeepSeek Harness plugins from AI V5.</p>
         <div class="hero-links">
           <a class="primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
@@ -55,23 +55,23 @@
       <div class="section-head"><h2 id="projects-title">Project directory</h2></div>
       <div class="project-grid">
           <a class="project project--news" href="/LLMNews/en/" hreflang="en">
-            <div class="project-top"><span class="category">News &amp; analysis</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div class="card-top"><span class="category">News &amp; analysis</span><span class="card-arrow" aria-hidden="true">↗</span></div>
             <div><h3>LLMNews</h3><p>Daily AI news, weekly analysis, and explainers on papers and open-source projects.</p></div>
           </a>
           <a class="project project--bench" href="/LLMAgentBench/" hreflang="zh-CN">
-            <div class="project-top"><span class="category">Agent evaluation</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div class="card-top"><span class="category">Agent evaluation</span><span class="card-arrow" aria-hidden="true">↗</span></div>
             <div><h3>LLMAgentBench</h3><p>Reproducible evaluations for AI engineering agents, including a pilot in operator performance modeling.</p></div>
           </a>
           <a class="project project--deploy" href="/LLMDeploy/en/" hreflang="en">
-            <div class="project-top"><span class="category">Model deployment</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div class="card-top"><span class="category">Model deployment</span><span class="card-arrow" aria-hidden="true">↗</span></div>
             <div><h3>LLMDeploy</h3><p>Ascend LLM deployment recipes, pinned versions, and verification notes.</p></div>
           </a>
           <a class="project project--insight" href="/LLMInsight/" hreflang="zh-CN">
-            <div class="project-top"><span class="category">Profiling</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div class="card-top"><span class="category">Profiling</span><span class="card-arrow" aria-hidden="true">↗</span></div>
             <div><h3>LLMInsight</h3><p>Analyze LLM training performance on Ascend NPUs.</p></div>
           </a>
           <a class="project project--write" href="/LLMMarkUp/" hreflang="zh-CN">
-            <div class="project-top"><span class="category">Writing</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div class="card-top"><span class="category">Writing</span><span class="card-arrow" aria-hidden="true">↗</span></div>
             <div><h3>LLMMarkUp</h3><p>A Markdown editor for Windows.</p></div>
           </a>
       </div>
@@ -84,26 +84,46 @@
       </div>
       <div class="plugin-grid">
           <a class="plugin" href="/plugins/keyless-web-mcp.html" hreflang="zh-CN">
-            <div class="plugin-top"><span class="plugin-icon" aria-hidden="true"><img src="/market/icons/keyless-web.svg" width="32" height="32" alt=""></span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <span class="category">Web search</span>
+            <div class="card-top">
+              <div class="plugin-topic">
+                <span class="plugin-icon" aria-hidden="true"><img src="/market/icons/keyless-web.svg" width="32" height="32" alt=""></span>
+                <span class="category">Web search</span>
+              </div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
             <h3>keyless-web-mcp</h3>
             <p>Search and extract web content without an API key. Replaces DSH’s web_search and web_fetch.</p>
           </a>
           <a class="plugin" href="/plugins/dsh-plugin-aside.html" hreflang="zh-CN">
-            <div class="plugin-top"><span class="plugin-icon" aria-hidden="true"><img src="/market/icons/aside.svg" width="32" height="32" alt=""></span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <span class="category">Side conversations</span>
+            <div class="card-top">
+              <div class="plugin-topic">
+                <span class="plugin-icon" aria-hidden="true"><img src="/market/icons/aside.svg" width="32" height="32" alt=""></span>
+                <span class="category">Side conversations</span>
+              </div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
             <h3>Aside</h3>
             <p>Fork a conversation into the sidebar with its own model and tools. Resume it after a restart.</p>
           </a>
           <a class="plugin" href="/plugins/llm-dsh-token-usage.html" hreflang="zh-CN">
-            <div class="plugin-top"><span class="plugin-icon" aria-hidden="true"><img src="/market/icons/token-usage.svg" width="32" height="32" alt=""></span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <span class="category">Token tracking</span>
+            <div class="card-top">
+              <div class="plugin-topic">
+                <span class="plugin-icon" aria-hidden="true"><img src="/market/icons/token-usage.svg" width="32" height="32" alt=""></span>
+                <span class="category">Token tracking</span>
+              </div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
             <h3>Token Usage</h3>
             <p>View token totals, a usage heatmap, and generation speed from local session logs.</p>
           </a>
           <a class="plugin" href="/plugins/#market" hreflang="zh-CN">
-            <div class="plugin-top"><span class="plugin-icon" aria-hidden="true"><span class="market-icon"></span></span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <span class="category">Installation</span>
+            <div class="card-top">
+              <div class="plugin-topic">
+                <span class="plugin-icon" aria-hidden="true"><span class="market-icon"></span></span>
+                <span class="category">Installation</span>
+              </div>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
             <h3>Plugin marketplace</h3>
             <p>Add the index URL to DSH’s plugin discovery panel to browse and install plugins.</p>
           </a>
