@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LLMDSHBridge">
+  <rect width="64" height="64" rx="14" fill="#213e68"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M9 34Q16 30 19 16Q32 44 45 16Q48 30 55 34" stroke="#8fb2dd" stroke-width="4"/>
+    <path d="M19 15V49M45 15V49" stroke="#eaf1fa" stroke-width="5"/>
+    <path d="M9 39H55" stroke="#eaf1fa" stroke-width="5"/>
+  </g>
+</svg>

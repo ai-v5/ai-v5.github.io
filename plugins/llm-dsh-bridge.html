@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用 LLMDSHBridge 从 Codex 或 Antigravity 把任务交给 DeepSeek Harness。安装命令行工具和 Agent Skill，运行单轮任务或托管 /goal。">
+  <meta name="color-scheme" content="light">
+  <title>LLMDSHBridge · AI V5</title>
+  <link rel="canonical" href="https://ai-v5.github.io/plugins/llm-dsh-bridge.html">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    .chip { margin: 0; }
+    code { overflow-wrap: anywhere; word-break: keep-all; }
+    pre { white-space: pre-wrap; }
+    h2[id] { scroll-margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="AI V5 首页">
+        <span class="brand-mark" aria-hidden="true">V5</span>
+        <span class="brand-name">AI V5</span>
+      </a>
+      <a class="top-link" href="./">← 插件导航</a>
+    </header>
+
+    <main>
+      <p class="eyebrow">DSH SDK · 任务编排</p>
+      <h1>LLMDSHBridge</h1>
+      <p class="lede">
+        在 <strong>Codex</strong> 或 <strong>Antigravity</strong> 里制定计划、验收结果，把跑测试、排查失败用例等任务交给本地或私有部署的 DeepSeek Harness（DSH）。
+      </p>
+      <ul class="chips">
+        <li class="chip">Python ≥ 3.10</li>
+        <li class="chip">CLI + Agent Skill</li>
+        <li class="chip">MIT</li>
+        <li class="chip"><a href="https://github.com/ai-v5/LLMDSHBridge">GitHub 源码 <span aria-hidden="true">↗</span></a></li>
+      </ul>
+
+      <div class="grid">
+        <a class="card" href="#turn">
+          <div class="card-top"><span class="category">TURN · 单轮执行</span><span class="arrow" aria-hidden="true">↓</span></div>
+          <h3>跑一次测试，拿回报告</h3>
+          <p>给 DSH 一条明确的指令。执行结束后，查看结果文件和本轮事件记录。</p>
+        </a>
+        <a class="card" href="#host">
+          <div class="card-top"><span class="category">HOST · 持续执行</span><span class="arrow" aria-hidden="true">↓</span></div>
+          <h3>让 DSH 围绕目标反复验证</h3>
+          <p>托管 <code>/goal</code>，在另一个终端查看进度、补充指令或暂停任务。</p>
+        </a>
+      </div>
+
+      <h2 id="install">安装与自检</h2>
+      <p>
+        在 Python 虚拟环境中安装命令行工具和 DeepSeek Harness SDK。请先把 <code>dsh</code> 加入
+        <code>PATH</code>，或用 <code>DSH_BIN</code> 指定可执行文件路径。
+      </p>
+      <pre><code>git clone https://github.com/ai-v5/LLMDSHBridge.git
+cd LLMDSHBridge
+python -m pip install -e ".[dsh]"
+dsh-bridge doctor</code></pre>
+      <p>
+        确认 <code>deepseek_harness_installed</code> 和 <code>dsh_bin_found</code> 都为 <code>true</code>。
+        把下面的 <code>../worker</code> 换成待测试项目已有的独立工作目录，再初始化配置。
+      </p>
+      <pre><code>dsh-bridge init --state-dir ./dsh-state --workdir ../worker</code></pre>
+      <p>
+        在 <code>dsh-state/dsh-config.json</code> 和 <code>dsh-state/sdk.patch.yml</code> 中填入对应的服务商和模型。运行前请检查工作目录和命令权限。
+      </p>
+
+      <h2 id="turn">单轮执行</h2>
+      <p>下面以支持 <code>pytest</code> 的项目为例。把测试范围和期望的报告格式一起交给 DSH。</p>
+      <pre><code>dsh-bridge turn --state-dir ./dsh-state --config ./dsh-state/dsh-config.json --run-key tests-01 --prompt "运行 python -m pytest，按失败原因汇总用例，不修改源码。"</code></pre>
+      <p>
+        运行结束后，在 <code>dsh-state/</code> 下打开 <code>tests-01.result.txt</code> 查看答复，
+        用 <code>tests-01.events.jsonl</code> 核对执行过程。再次运行时换一个 <code>--run-key</code>，保留上次结果。
+      </p>
+
+      <h2 id="host">托管 /goal</h2>
+      <p>把目标、允许修改的范围和验收条件写入 <code>dsh-state/goal.txt</code>。在第一个终端启动宿主，保持它运行。</p>
+      <pre><code>dsh-bridge host --state-dir ./dsh-state --config ./dsh-state/dsh-config.json --goal-file ./dsh-state/goal.txt --approval-requests</code></pre>
+      <p>在另一个终端进入同一仓库目录，按需查看进度或补充指令。</p>
+      <pre><code>dsh-bridge status --state-dir ./dsh-state
+dsh-bridge control --state-dir ./dsh-state steer --text "先复现第一个失败用例，再运行全套测试。"</code></pre>
+      <p>
+        临时暂停或继续时，用 <code>control</code> 的 <code>pause</code> 或 <code>resume</code> 操作。
+        控制指令先进入队列，可用 <code>status</code> 查看待处理指令和最近活动。
+      </p>
+      <p>结束托管时，单独运行以下命令。宿主读到 <code>STOP</code> 文件后会尝试暂停活跃目标并退出。</p>
+      <pre><code>dsh-bridge stop --state-dir ./dsh-state</code></pre>
+
+      <h2>在 Codex 或 Antigravity 中安装 Skill</h2>
+      <p>保留上面的 Python 环境，将仓库中的 <a href="https://github.com/ai-v5/LLMDSHBridge/tree/main/skills/dsh-sdk"><code>skills/dsh-sdk</code></a> 目录复制到对应位置。</p>
+      <ul>
+        <li><strong>Codex</strong> 用户目录下的 <code>~/.codex/skills/dsh-sdk</code></li>
+        <li><strong>Antigravity</strong> 项目目录下的 <code>.agents/skills/dsh-sdk</code></li>
+      </ul>
+      <p><a href="https://github.com/ai-v5/LLMDSHBridge/blob/main/README.md">查看完整说明</a> · <a href="https://github.com/ai-v5/LLMDSHBridge/tree/main/examples">配置示例</a> · <a href="https://github.com/ai-v5/LLMDSHBridge/blob/main/LICENSE">MIT License</a></p>
+    </main>
+
+    <footer>
+      <span>AI V5 · DeepSeek Harness 工具</span>
+      <a href="https://github.com/ai-v5/LLMDSHBridge">GitHub <span aria-hidden="true">↗</span></a>
+    </footer>
+  </div>
+</body>
+</html>
