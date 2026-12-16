@@ -24,4 +24,7 @@
   <url>
     <loc>https://ai-v5.github.io/plugins/llm-dsh-token-usage.html</loc>
   </url>
+  <url>
+    <loc>https://ai-v5.github.io/plugins/llm-dsh-bridge.html</loc>
+  </url>
 </urlset>

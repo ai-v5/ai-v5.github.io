@@ -3,10 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI V5 的 DeepSeek Harness（dsh）插件导航：免密钥联网检索、右侧旁聊、本地 Token 面板。">
+  <meta name="description" content="AI V5 的 DeepSeek Harness 插件与工具，包括免密钥联网检索、侧边栏旁聊、本地 Token 面板和 LLMDSHBridge 任务编排。">
   <meta name="color-scheme" content="light">
   <title>DeepSeek Harness 插件 · AI V5</title>
   <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    p code { overflow-wrap: anywhere; }
+    .market { grid-column: 1 / -1; }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -22,8 +26,8 @@
       <p class="eyebrow">AI V5 / DSH PLUGINS</p>
       <h1>DeepSeek Harness 插件<span style="color:#5d8bc7">.</span></h1>
       <p class="lede">
-        AI V5 为 <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>（dsh）做的插件，
-        都是 <code>dsh.bundle</code> 组合包，安装后直接改写 harness 的原生能力，而不是在旁边再起一套工具。
+        AI V5 为 <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a>（DSH）提供三款可在插件市场安装的组合包。
+        如果想从 Codex 或 Antigravity 调用 DSH，请单独安装 <a href="llm-dsh-bridge.html#install">LLMDSHBridge 命令行工具</a>。
       </p>
 
       <div class="grid">
@@ -45,15 +49,21 @@
           <p>侧边栏左下角的本地 Token 面板：按 provider 上报的 usage 统计，历史总量、365 天热力图、输入输出与 tok/s，只读本机日志。</p>
           <span class="card-path">/ plugins / llm-dsh-token-usage · MIT</span>
         </a>
-        <a class="card" href="../market/index.json">
+        <a class="card" href="llm-dsh-bridge.html">
+          <div class="card-top"><span class="category">SDK · 任务编排</span><span class="arrow" aria-hidden="true">↗</span></div>
+          <h3>LLMDSHBridge</h3>
+          <p>在 Codex 或 Antigravity 里把任务交给 DSH。用 <code>turn</code> 拿到单轮结果，或用 <code>host</code> 托管 <code>/goal</code>，随时查看进度、补充指令。</p>
+          <span class="card-path">/ plugins / llm-dsh-bridge · MIT</span>
+        </a>
+        <a class="card market" href="../market/index.json">
           <div class="card-top"><span class="category">MARKET · 插件索引</span><span class="arrow" aria-hidden="true">↗</span></div>
           <h3>插件索引（format 1）</h3>
-          <p>把本页的插件做成 DSH 插件市场的索引文件。在 <strong>插件 → 发现 → 索引源</strong> 里填下面这个地址即可浏览安装。</p>
+          <p>收录联网检索、侧边栏旁聊和 Token 用量统计三个组合包。在 <strong>插件 → 发现 → 索引源</strong> 里添加索引地址即可浏览安装。</p>
           <span class="card-path">/ market / index.json</span>
         </a>
       </div>
 
-      <h2 id="install">怎么安装</h2>
+      <h2 id="install">安装 DSH 组合包</h2>
       <p>DSH 0.2.x 自带插件管理命令，装上之后重启 DSH：</p>
       <pre><code># Token 使用面板（npm / GitHub 均可）
 dsh plugin --profile desktop add github:ai-v5/LLMDSHPlugin_token-usage
