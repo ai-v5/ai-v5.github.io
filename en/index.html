@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore AI news, LLM engineering tools, and DeepSeek Harness plugins from AI V5.">
+  <meta name="description" content="Explore agent tools, Ascend deployment guides, kernel benchmarks, AI news and DSH plugins.">
   <meta name="color-scheme" content="light">
   <title>AI V5 · AI projects and tools</title>
   <link rel="canonical" href="https://ai-v5.github.io/en/">
@@ -12,10 +12,10 @@
   <link rel="alternate" hreflang="x-default" href="https://ai-v5.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI V5 · AI projects and tools">
-  <meta property="og:description" content="Explore AI news, LLM engineering tools, and DeepSeek Harness plugins from AI V5.">
+  <meta property="og:description" content="Explore agent tools, Ascend deployment guides, kernel benchmarks, AI news and DSH plugins.">
   <meta property="og:url" content="https://ai-v5.github.io/en/">
   <meta property="og:locale" content="en_US">
-  <link rel="stylesheet" href="/assets/home.css?v=5">
+  <link rel="stylesheet" href="/assets/home.css?v=6">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -34,7 +34,7 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <h1 id="page-title">AI projects <span>and tools</span></h1>
-        <p>Explore AI news, LLM engineering tools, and DeepSeek Harness plugins from AI V5.</p>
+        <p>Explore agent tools, Ascend deployment guides, kernel benchmarks, AI news and DSH plugins.</p>
         <div class="hero-links">
           <a class="primary" href="#projects">Projects <span aria-hidden="true">↓</span></a>
           <a class="secondary" href="#plugins">Plugins <span aria-hidden="true">↓</span></a>
@@ -51,28 +51,78 @@
       </div>
     </section>
 
+    <nav class="topics" aria-label="Project categories"><a href="#projects">Agents</a><a href="#engineering">Engineering</a><a href="#reading">Resources</a><a href="#plugins">DSH plugins</a><a href="#forks">Forks</a></nav>
+
     <section class="directory" id="projects" aria-labelledby="projects-title">
-      <div class="section-head"><h2 id="projects-title">Project directory</h2></div>
+      <div class="section-head"><h2 id="projects-title">Agent tools and collaboration</h2></div>
       <div class="project-grid">
-          <a class="project project--news" href="/LLMNews/en/" hreflang="en">
-            <div class="card-top"><span class="category">News &amp; analysis</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <div><h3>LLMNews</h3><p>Daily AI news, weekly analysis, and explainers on papers and open-source projects.</p></div>
+          <a class="project project--bench" href="https://github.com/ai-v5/LLMCodexBridge">
+            <div class="card-top"><span class="category">Codex and Dots · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMCodexBridge</h3><p>Run Codex tasks, resume a specific thread, or connect Dots events via CLI helpers and skills.</p></div>
           </a>
-          <a class="project project--bench" href="/LLMAgentBench/" hreflang="zh-CN">
-            <div class="card-top"><span class="category">Agent evaluation</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <div><h3>LLMAgentBench</h3><p>Reproducible AI agent evaluations and an operator performance modeling pilot.</p></div>
+          <a class="project project--bench" href="https://github.com/ai-v5/LLMAgentChatRoom">
+            <div class="card-top"><span class="category">Collaboration · Pre-alpha · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMAgentChatRoom</h3><p>Host chat rooms where people and coding agents work together.</p></div>
           </a>
+          <a class="project project--bench" href="https://github.com/ai-v5/LLMRSIHarness-public">
+            <div class="card-top"><span class="category">Architecture · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMRSIHarness-public</h3><p>Explore the design of an agent runtime for tracking, verifying and resuming improvement tasks.</p></div>
+          </a>
+      </div>
+    </section>
+
+    <section class="directory" id="engineering" aria-labelledby="engineering-title">
+      <div class="section-head"><h2 id="engineering-title">Deployment and kernel optimization</h2></div>
+      <div class="project-grid">
           <a class="project project--deploy" href="/LLMDeploy/en/" hreflang="en">
-            <div class="card-top"><span class="category">Model deployment</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <div><h3>LLMDeploy</h3><p>Ascend LLM deployment recipes, pinned versions, and verification notes.</p></div>
+            <div class="card-top"><span class="category">Deployment</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMDeploy</h3><p>Find Ascend deployment recipes, pinned versions and migration guides.</p></div>
           </a>
           <a class="project project--insight" href="/LLMInsight/" hreflang="zh-CN">
             <div class="card-top"><span class="category">Profiling</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <div><h3>LLMInsight</h3><p>Analyze LLM training performance on Ascend NPUs.</p></div>
+            <div><h3>LLMInsight</h3><p>Inspect Ascend training traces for slow kernels and communication bottlenecks.</p></div>
+          </a>
+          <a class="project project--bench" href="https://github.com/ai-v5/LLMAscendCCEC">
+            <div class="card-top"><span class="category">Technical notes · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMAscendCCEC</h3><p>Read agent-generated notes on CCEC interfaces, compiler behavior and synthetic experiments.</p></div>
+          </a>
+          <a class="project project--bench" href="https://github.com/ai-v5/LLMOpTune">
+            <div class="card-top"><span class="category">Overview only · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMOpTune</h3><p>Explore the design and validation methods of a skill for tuning Ascend C and CCEC kernels.</p></div>
+          </a>
+          <a class="project project--bench" href="/LLMAgentBench/" hreflang="zh-CN">
+            <div class="card-top"><span class="category">Agent evaluation</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMAgentBench</h3><p>Compare coding agents in a pilot evaluation of kernel performance modeling.</p></div>
+          </a>
+          <a class="project project--bench" href="/LLMKernelDevBench/" hreflang="zh-CN">
+            <div class="card-top"><span class="category">Kernel evaluation</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMKernelDevBench</h3><p>Compare confirmed scores across kernel development approaches.</p></div>
+          </a>
+      </div>
+    </section>
+
+    <section class="directory" id="reading" aria-labelledby="reading-title">
+      <div class="section-head"><h2 id="reading-title">News, prompts and desktop tools</h2></div>
+      <div class="project-grid">
+          <a class="project project--news" href="/LLMNews/en/" hreflang="en">
+            <div class="card-top"><span class="category">AI news</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMNews</h3><p>Read daily AI news, weekly features and paper explainers.</p></div>
+          </a>
+          <a class="project project--write" href="/LLMPrompt/" hreflang="zh-CN">
+            <div class="card-top"><span class="category">Prompts</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMPrompt</h3><p>Browse and copy reusable prompts.</p></div>
           </a>
           <a class="project project--write" href="/LLMMarkUp/" hreflang="zh-CN">
             <div class="card-top"><span class="category">Writing</span><span class="card-arrow" aria-hidden="true">↗</span></div>
-            <div><h3>LLMMarkUp</h3><p>A Markdown editor for Windows.</p></div>
+            <div><h3>LLMMarkUp</h3><p>Edit Markdown on Windows with live previews of text and equations.</p></div>
+          </a>
+          <a class="project project--bench" href="https://github.com/ai-v5/LLMLocalSearch">
+            <div class="card-top"><span class="category">Local search · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMLocalSearch</h3><p>Search filenames and document contents offline on Windows and preview matching passages.</p></div>
+          </a>
+          <a class="project project--bench" href="https://github.com/ai-v5/LLMMcp">
+            <div class="card-top"><span class="category">Web access · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>LLMMcp</h3><p>Search and fetch web pages through a corporate proxy for MCP clients.</p></div>
           </a>
       </div>
     </section>
@@ -137,6 +187,24 @@
             </div>
             <h3>Plugin marketplace</h3>
             <p>Add the index URL to DSH’s plugin discovery panel to browse and install plugins.</p>
+          </a>
+      </div>
+    </section>
+
+    <section class="directory" id="forks" aria-labelledby="forks-title">
+      <div class="section-head"><h2 id="forks-title">Community forks</h2></div>
+      <div class="project-grid">
+          <a class="project project--bench" href="https://github.com/ai-v5/deepinfer_ascend">
+            <div class="card-top"><span class="category">Inference · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>deepinfer_ascend</h3><p>An Ascend fork of the DeepInfer inference framework.</p></div>
+          </a>
+          <a class="project project--bench" href="https://github.com/ai-v5/vllm-ascend">
+            <div class="card-top"><span class="category">Inference plugin · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>vllm-ascend</h3><p>A fork of the Ascend hardware plugin for vLLM.</p></div>
+          </a>
+          <a class="project project--bench" href="https://github.com/ai-v5/awesome-dsh-plugin">
+            <div class="card-top"><span class="category">Plugin directory · GitHub</span><span class="card-arrow" aria-hidden="true">↗</span></div>
+            <div><h3>awesome-dsh-plugin</h3><p>A fork of the community directory of DeepSeek Harness plugins.</p></div>
           </a>
       </div>
     </section>
